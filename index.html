@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Температураға байланысты киіну алгоритмі</title>
+
+<style>
+  svg { 
+    background: #f4f7fb; 
+    border: 1px solid #d1dae6; 
+  }
+
+  rect, polygon, ellipse { 
+    fill: #ffffff; 
+    stroke: #5a86ff; 
+    stroke-width: 2; 
+    rx: 10; 
+    ry: 10;
+    filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.1));
+  }
+
+  polygon { 
+    fill: #eef4ff; 
+  }
+
+  text { 
+    font-family: 'Segoe UI', sans-serif; 
+    font-size: 15px; 
+    fill: #2e3a59; 
+  }
+
+  line { 
+    stroke: #5a86ff; 
+    stroke-width: 2; 
+    marker-end: url(#arrow);
+  }
+</style>
+
+</head>
+<body>
+
+<svg width="750" height="960">
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 L3,5 z" fill="#5a86ff" />
+    </marker>
+  </defs>
+
+  <!-- Start -->
+  <ellipse cx="375" cy="50" rx="110" ry="32"/>
+  <text x="375" y="55" text-anchor="middle">Бастау</text>
+
+  <!-- Input -->
+  <rect x="225" y="120" width="300" height="60"/>
+  <text x="375" y="155" text-anchor="middle">Ауа температурасын енгізу</text>
+  <line x1="375" y1="80" x2="375" y2="120"/>
+
+  <!-- Decision 1 -->
+  <polygon points="375,230 315,275 375,320 435,275"/>
+  <text x="375" y="280" text-anchor="middle">T &gt; 20°C ?</text>
+  <line x1="375" y1="180" x2="375" y2="230"/>
+
+  <!-- Light clothes -->
+  <rect x="140" y="360" width="240" height="60"/>
+  <text x="260" y="395" text-anchor="middle">Жеңіл киім кию</text>
+  <line x1="345" y1="320" x2="260" y2="360"/>
+
+  <!-- Decision 2 -->
+  <polygon points="520,360 460,405 520,450 580,405"/>
+  <text x="520" y="410" text-anchor="middle">T &gt; 10°C ?</text>
+  <line x1="405" y1="320" x2="520" y2="360"/>
+
+  <!-- Light jacket -->
+  <rect x="420" y="500" width="240" height="60"/>
+  <text x="540" y="535" text-anchor="middle">Жеңіл күртеше кию</text>
+  <line x1="520" y1="450" x2="520" y2="500"/>
+
+  <!-- Decision 3 -->
+  <polygon points="520,600 460,645 520,690 580,645"/>
+  <text x="520" y="648" text-anchor="middle">T &gt; 0°C ?</text>
+  <line x1="520" y1="560" x2="520" y2="600"/>
+
+  <!-- Thick jacket -->
+  <rect x="140" y="710" width="240" height="60"/>
+  <text x="260" y="745" text-anchor="middle">Қалың күртеше кию</text>
+  <line x1="490" y1="690" x2="260" y2="710"/>
+
+  <!-- Winter clothes -->
+  <rect x="420" y="710" width="240" height="60"/>
+  <text x="540" y="745" text-anchor="middle">Қысқы киімдер кию</text>
+  <line x1="550" y1="690" x2="540" y2="710"/>
+
+  <!-- End -->
+  <ellipse cx="260" cy="835" rx="110" ry="32"/>
+  <text x="260" y="840" text-anchor="middle">Аяқтау</text>
+
+  <line x1="260" y1="770" x2="260" y2="803"/>
+  <line x1="540" y1="770" x2="260" y2="803"/>
+
+</svg>
+
+</body>
+</html>
